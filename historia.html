@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nuestra historia · Museo Ancestral Zenú</title>
+<link rel="stylesheet" href="estilo.css"/>
+<style>
+  .hi-body{padding:40px 30px;}
+  .hi-intro{max-width:760px;margin:0 auto 30px;text-align:center;font-size:1.08rem;color:#4a3d2c;}
+  .hi-sep{text-align:center;margin:6px 0 26px;color:#c19a3e;font-size:1.4rem;letter-spacing:10px;}
+  .hi-subtitulo{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:.8rem;color:#c19a3e;text-align:center;margin:32px 0 16px;}
+  .hi-subtitulo:before,.hi-subtitulo:after{content:"\2014";margin:0 10px;color:#d9b85a;}
+  .hi-vprincipal{max-width:720px;margin:0 auto;}
+  .hi-video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:5px solid #5b3a1e;border-radius:4px;box-shadow:0 12px 30px rgba(60,40,20,.3);}
+  .hi-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+  .hi-vacio-video{position:relative;padding-bottom:56.25%;height:0;background:repeating-linear-gradient(45deg,#e9dec8 0 10px,#e0d2b6 10px 20px);border:2px dashed #8a5a30;border-radius:4px;max-width:720px;margin:0 auto;}
+  .hi-vacio-video .txt{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;font-family:Arial,sans-serif;font-size:.85rem;}
+  .hi-vacio-video .txt span{font-size:2rem;margin-bottom:6px;}
+  /* 3 videos de estudiantes */
+  .hi-videos{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;}
+  .hi-vcol{flex:0 1 260px;max-width:100%;}
+  /* Flipbook 16 paginas */
+  .hi-libro-wrap{text-align:center;}
+  .hi-libro{position:relative;display:inline-block;width:100%;max-width:520px;aspect-ratio:3/4;background:#5b3a1e;padding:14px;border-radius:6px 12px 12px 6px;box-shadow:0 14px 34px rgba(60,40,20,.4);border-left:10px solid #3a2412;}
+  .hi-libro .pagina{position:absolute;top:14px;left:14px;right:14px;bottom:14px;opacity:0;visibility:hidden;transition:opacity .4s;}
+  .hi-libro .pagina.activa{opacity:1;visibility:visible;}
+  .hi-libro .pagina img{width:100%;height:100%;object-fit:cover;border-radius:3px 8px 8px 3px;display:block;background:#fff;}
+  .hi-pag-vacia{width:100%;height:100%;background:#f3ead3;border-radius:3px 8px 8px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;font-family:Arial,sans-serif;font-size:.9rem;}
+  .hi-pag-vacia span{font-size:2.4rem;margin-bottom:8px;}
+  .hi-libro-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px;}
+  .hi-libro-btn{cursor:pointer;background:#4b5a34;color:#fff;border:2px solid #c19a3e;border-radius:50%;width:48px;height:48px;font-size:1.4rem;display:flex;align-items:center;justify-content:center;transition:.2s;}
+  .hi-libro-btn:hover{background:#c19a3e;color:#3a2412;}
+  .hi-libro-num{font-family:Arial,sans-serif;color:#5b3a1e;font-weight:bold;min-width:70px;}
+  .hi-libro-ayuda{font-family:Arial,sans-serif;color:#8a5a30;font-size:.85rem;font-style:italic;margin-top:8px;}
+  .hi-galeria{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;}
+  .hi-foto{flex:1 1 260px;max-width:100%;background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 20px rgba(60,40,20,.16);border-top:4px solid #c19a3e;}
+  .hi-foto img{width:100%;height:auto;border-radius:5px;display:block;}
+  .hi-vacio{width:100%;height:180px;background:repeating-linear-gradient(45deg,#e9dec8 0 10px,#e0d2b6 10px 20px);border:2px dashed #8a5a30;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;text-align:center;font-family:Arial,sans-serif;font-size:.85rem;}
+  .hi-vacio span{font-size:2rem;margin-bottom:6px;}
+  .hi-dato{background:#fff;border-left:6px solid #6d824a;padding:22px 26px;margin-top:34px;box-shadow:0 4px 14px rgba(60,40,20,.10);font-family:Arial,sans-serif;}
+  .hi-dato h3{font-family:Georgia,serif;color:#4b5a34;font-size:1.2rem;font-weight:normal;margin:0 0 8px;}
+  .hi-dato .icono{font-size:1.6rem;margin-right:8px;}
+  @media(max-width:640px){.hi-body{padding:28px 16px;}}
+</style>
+</head>
+<body>
+
+<header class="mz-header">
+  <img class="logo" src="https://lh3.googleusercontent.com/d/1S0weBkQd6N7bfvSzOOWBSjT-nGDrHpu5" alt="Logo"/>
+  <div class="kicker">Museo Ancestral Educativo</div>
+  <h1>La voz de nuestras ra&iacute;ces</h1>
+  <p class="desc">Semillas de identidad &middot; Pueblo Zen&uacute; &middot; Centro Educativo Manica, Toluviejo, Sucre</p>
+</header>
+<div class="mz-greca"></div>
+
+<nav class="mz-menu">
+  <ul class="mz-nav-lista">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="quesomos.html">&iquest;Qu&eacute; somos?</a></li>
+    <li><a href="construyendo.html">Construyendo</a></li>
+    <li class="mz-desplegable">
+      <a>Espacios <span class="mz-flecha">&#9662;</span></a>
+      <ul class="mz-submenu">
+        <li><a href="territorio.html"><span class="mz-ico">&#127757;</span><span>1. Territorio y cosmovisi&oacute;n</span></a></li>
+        <li><a href="tejidos.html"><span class="mz-ico">&#129525;</span><span>2. Tejidos y artesan&iacute;as</span></a></li>
+        <li><a href="saberes.html"><span class="mz-ico">&#127807;</span><span>3. Saberes medicinales y gastron&oacute;micos</span></a></li>
+        <li><a href="memoria.html"><span class="mz-ico">&#128220;</span><span>4. Memoria escrita</span></a></li>
+        <li><a href="historia.html"><span class="mz-ico">&#127912;</span><span>5. Nuestra historia</span></a></li>
+        <li><a href="contacto.html"><span class="mz-ico">&#9993;</span><span>6. Contacto</span></a></li>
+      </ul>
+    </li>
+    <li><a href="inauguracion.html">Inauguraci&oacute;n</a></li>
+  </ul>
+</nav>
+<div class="mz-greca"></div>
+
+<div class="mz-page">
+  <div class="hi-body">
+
+    <p class="hi-intro">
+      Dibujos y escritos de los estudiantes sobre el significado de ser Zen&uacute;. La mirada de las nuevas
+      generaciones que mantienen viva la identidad y proyectan el futuro de la comunidad.
+    </p>
+
+    <div class="hi-sep">&#10086; &#127793; &#10087;</div>
+
+    <!-- 3 videos: estudiantes "Como aparecio el museo?" -->
+    <div class="hi-subtitulo">&#191;C&oacute;mo apareci&oacute; el museo? &middot; Voces de estudiantes</div>
+    <div class="hi-videos">
+      <div class="hi-vcol"><div class="hi-vacio-video"><div class="txt"><span>&#127909;</span>Video estudiante 1</div></div></div>
+      <div class="hi-vcol"><div class="hi-vacio-video"><div class="txt"><span>&#127909;</span>Video estudiante 2</div></div></div>
+      <div class="hi-vcol"><div class="hi-vacio-video"><div class="txt"><span>&#127909;</span>Video estudiante 3</div></div></div>
+    </div>
+
+    <!-- Libro interactivo de 16 paginas (dibujos) -->
+    <div class="hi-subtitulo">&#128214; Nuestro libro de dibujos</div>
+    <div class="hi-libro-wrap">
+      <div class="hi-libro" id="hiLibro">
+        <div class="pagina activa"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 1</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 2</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 3</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 4</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 5</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 6</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 7</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 8</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 9</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 10</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 11</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 12</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 13</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 14</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 15</div></div>
+        <div class="pagina"><div class="hi-pag-vacia"><span>&#127912;</span>Dibujo 16</div></div>
+      </div>
+      <div class="hi-libro-ctrl">
+        <div class="hi-libro-btn" onclick="hiPasar(-1)">&#10094;</div>
+        <div class="hi-libro-num"><span id="hiPagActual">1</span> / 16</div>
+        <div class="hi-libro-btn" onclick="hiPasar(1)">&#10095;</div>
+      </div>
+      <div class="hi-libro-ayuda">Usa las flechas para pasar las p&aacute;ginas del libro &#128214;</div>
+    </div>
+
+    <div class="hi-dato">
+      <h3><span class="icono">&#127793;</span> &iquest;Sab&iacute;as que...?</h3>
+      <p style="margin:0;">
+        Cuando los ni&ntilde;os y ni&ntilde;as dibujan y escriben sobre su cultura, se convierten en
+        guardianes de la identidad Zen&uacute;. As&iacute; las ra&iacute;ces siguen creciendo hacia el futuro.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div class="mz-greca"></div>
+<footer class="mz-footer">
+  <strong>La voz de nuestras ra&iacute;ces &middot; Museo Ancestral Educativo "Semillas de identidad, pueblo Zen&uacute;"</strong>
+  <p>Centro Educativo Manica &middot; Cabildo Menor Ind&iacute;gena de Manica &middot; Toluviejo, Sucre</p>
+  <p class="lema">"Reencuentro con la cultura, la identidad, la autonom&iacute;a y la memoria colectiva"</p>
+</footer>
+
+<script>
+/*<![CDATA[*/
+var hiPag = 1;
+var hiTotal = 16;
+function hiPasar(dir){
+  var libro = document.getElementById('hiLibro');
+  if(!libro){return;}
+  var paginas = libro.querySelectorAll('.pagina');
+  hiPag += dir;
+  if(hiPag < 1){ hiPag = hiTotal; }
+  if(hiPag > hiTotal){ hiPag = 1; }
+  for(var i=0;i<paginas.length;i++){ paginas[i].classList.remove('activa'); }
+  paginas[hiPag-1].classList.add('activa');
+  var num = document.getElementById('hiPagActual');
+  if(num){ num.textContent = hiPag; }
+}
+/*]]>*/
+</script>
+
+</body>
+</html>

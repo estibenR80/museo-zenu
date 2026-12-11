@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tejidos y artesanías · Museo Ancestral Zenú</title>
+<link rel="stylesheet" href="estilo.css"/>
+<style>
+  .tj-body{padding:40px 30px;}
+  .tj-intro{max-width:760px;margin:0 auto 30px;text-align:center;font-size:1.08rem;color:#4a3d2c;}
+  .tj-sep{text-align:center;margin:6px 0 28px;color:#c19a3e;font-size:1.4rem;letter-spacing:10px;}
+
+  .tj-subtitulo{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:.8rem;color:#c19a3e;text-align:center;margin:30px 0 16px;}
+  .tj-subtitulo:before,.tj-subtitulo:after{content:"\2014";margin:0 10px;color:#d9b85a;}
+
+  /* Galeria imagenes */
+  .tj-galeria{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+  .tj-foto{flex:1 1 280px;max-width:100%;background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 20px rgba(60,40,20,.16);border-top:4px solid #c19a3e;}
+  .tj-foto img{width:100%;height:auto;border-radius:5px;display:block;}
+  .tj-vacio{width:100%;height:200px;background:repeating-linear-gradient(45deg,#e9dec8 0 10px,#e0d2b6 10px 20px);border:2px dashed #8a5a30;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;text-align:center;font-family:Arial,sans-serif;font-size:.85rem;}
+  .tj-vacio span{font-size:2rem;margin-bottom:6px;}
+  .tj-foto .pie{font-family:Arial,sans-serif;text-align:center;color:#8a5a30;font-size:.85rem;margin-top:10px;font-style:italic;}
+  /* Manto tejido (separador con titulo) */
+  .tj-manto{position:relative;margin:30px 0 10px;padding:26px 10px;border-radius:10px;text-align:center;
+    background-color:#5b3a1e;
+    background-image:
+      repeating-linear-gradient(45deg,rgba(217,184,90,.25) 0 5px,transparent 5px 10px),
+      repeating-linear-gradient(-45deg,rgba(217,184,90,.25) 0 5px,transparent 5px 10px),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.15) 0 2px,transparent 2px 18px);
+    border-top:5px solid #c19a3e;border-bottom:5px solid #c19a3e;box-shadow:0 6px 18px rgba(60,40,20,.25);}
+  .tj-manto-tit{display:inline-block;background:#f7f1e6;color:#5b3a1e;font-family:Georgia,serif;font-size:1.4rem;padding:8px 28px;border-radius:30px;border:2px solid #c19a3e;box-shadow:0 4px 12px rgba(0,0,0,.25);}
+  .tj-bloque-desc{font-family:Arial,sans-serif;color:#6d7c73;text-align:center;font-size:.95rem;margin:14px auto 22px;max-width:620px;}
+  /* Collage grande (personas tejiendo) */
+  .tj-collage-grande{text-align:center;margin:0 auto 26px;max-width:560px;background:#fff;padding:12px;border-radius:12px;box-shadow:0 8px 22px rgba(60,40,20,.2);border:3px solid #c19a3e;}
+  .tj-collage-grande img{width:100%;height:auto;border-radius:8px;display:block;}
+  /* Album 12 madres tejiendo */
+  .tj-album{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .tj-alb{background:#fff;padding:6px;border-radius:8px;box-shadow:0 4px 12px rgba(60,40,20,.16);border:2px solid #c19a3e;overflow:hidden;}
+  .tj-alb img{width:100%;height:230px;object-fit:cover;border-radius:5px;display:block;transition:transform .3s;}
+  .tj-alb:hover img{transform:scale(1.08);}
+  @media(max-width:640px){.tj-album{grid-template-columns:repeat(2,1fr);}.tj-alb img{height:180px;}}
+
+  /* Videos */
+  .tj-videos{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+  .tj-vcol{flex:1 1 380px;max-width:100%;}
+  .tj-video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:5px solid #5b3a1e;border-radius:4px;box-shadow:0 10px 26px rgba(60,40,20,.28);}
+  .tj-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+  .tj-vacio-video{position:relative;padding-bottom:56.25%;height:0;background:repeating-linear-gradient(45deg,#e9dec8 0 10px,#e0d2b6 10px 20px);border:2px dashed #8a5a30;border-radius:4px;}
+  .tj-vacio-video .txt{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;font-family:Arial,sans-serif;font-size:.85rem;}
+  .tj-vacio-video .txt span{font-size:2rem;margin-bottom:6px;}
+
+  .tj-dato{background:#fff;border-left:6px solid #b5723a;padding:22px 26px;margin-top:34px;box-shadow:0 4px 14px rgba(60,40,20,.10);font-family:Arial,sans-serif;}
+  .tj-dato h3{font-family:Georgia,serif;color:#b5723a;font-size:1.2rem;font-weight:normal;margin:0 0 8px;}
+  .tj-dato .icono{font-size:1.6rem;margin-right:8px;}
+
+  @media(max-width:640px){
+    .tj-body{padding:28px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="mz-header">
+  <img class="logo" src="https://lh3.googleusercontent.com/d/1S0weBkQd6N7bfvSzOOWBSjT-nGDrHpu5" alt="Logo"/>
+  <div class="kicker">Museo Ancestral Educativo</div>
+  <h1>La voz de nuestras ra&iacute;ces</h1>
+  <p class="desc">Semillas de identidad &middot; Pueblo Zen&uacute; &middot; Centro Educativo Manica, Toluviejo, Sucre</p>
+</header>
+<div class="mz-greca"></div>
+
+<nav class="mz-menu">
+  <ul class="mz-nav-lista">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="quesomos.html">&iquest;Qu&eacute; somos?</a></li>
+    <li><a href="construyendo.html">Construyendo</a></li>
+    <li class="mz-desplegable">
+      <a>Espacios <span class="mz-flecha">&#9662;</span></a>
+      <ul class="mz-submenu">
+        <li><a href="territorio.html"><span class="mz-ico">&#127757;</span><span>1. Territorio y cosmovisi&oacute;n</span></a></li>
+        <li><a href="tejidos.html"><span class="mz-ico">&#129525;</span><span>2. Tejidos y artesan&iacute;as</span></a></li>
+        <li><a href="saberes.html"><span class="mz-ico">&#127807;</span><span>3. Saberes medicinales y gastron&oacute;micos</span></a></li>
+        <li><a href="memoria.html"><span class="mz-ico">&#128220;</span><span>4. Memoria escrita</span></a></li>
+        <li><a href="historia.html"><span class="mz-ico">&#127912;</span><span>5. Nuestra historia</span></a></li>
+        <li><a href="contacto.html"><span class="mz-ico">&#9993;</span><span>6. Contacto</span></a></li>
+      </ul>
+    </li>
+    <li><a href="inauguracion.html">Inauguraci&oacute;n</a></li>
+  </ul>
+</nav>
+<div class="mz-greca"></div>
+
+<div class="mz-page">
+  <div class="tj-body">
+
+    <p class="tj-intro">
+      Muestras artesanales y creaciones construidas con materiales disponibles del entorno. El tejido en
+      ca&ntilde;a flecha y las manos de nuestra comunidad que dan forma a la identidad Zen&uacute;.
+    </p>
+
+    <!-- ===== SECCION 1: ARTESANIAS ===== -->
+    <div class="tj-manto"><span class="tj-manto-tit">&#129525; Artesan&iacute;as</span></div>
+    <p class="tj-bloque-desc">Muestras artesanales y creaciones hechas con materiales del entorno.</p>
+    <div class="tj-galeria">
+      <div class="tj-foto">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjime9aUSJeWKzVgupbvaqu0wAPdXnKf78eQs-lQLvkjyDoaLgg2PEllqVfwlyHSw8vUzmWzVt966YqXXxi0MDAeEQGnnaGswjibKJIAnVt6Tct0v1lbA8XL1Z891F5Z1GRv3ziHJpCrC6B_O87Q3dkVo5pLKU-qXpheupNrpMJZQTtXIo-jZLZSDZ-c9K/s1440/4.0.png" alt="Artesan&iacute;a Zen&uacute;"/>
+        <div class="pie">&#129525; Artesan&iacute;a Zen&uacute;</div>
+      </div>
+    </div>
+
+    <!-- Dato decorativo -->
+    <div class="tj-dato">
+      <h3><span class="icono">&#129525;</span> &iquest;Sab&iacute;as que...?</h3>
+      <p style="margin:0;">
+        El trenzado en ca&ntilde;a flecha del pueblo Zen&uacute; es Patrimonio Cultural Inmaterial de Colombia.
+        Cada "pinta" o dibujo del tejido cuenta una historia y transmite los saberes de generaci&oacute;n en generaci&oacute;n.
+      </p>
+    </div>
+
+    <!-- ===== SECCION 2: MANOS QUE TEJEN ===== -->
+    <div class="tj-manto" style="margin-top:40px;"><span class="tj-manto-tit">&#129525; Manos que tejen</span></div>
+    <p class="tj-bloque-desc">&Aacute;lbum de las madres, ni&ntilde;as y j&oacute;venes que mantienen viva la tradici&oacute;n del tejido.</p>
+    <!-- Collage grande de personas tejiendo -->
+    <div class="tj-collage-grande">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDRv8Bx3XazZm3Lj32-6yiBP1uGJmosSXwPQl1G-gVcMqoPAsPdfr6TXS11VY-Oa0mqgMnabZoP5CDjmTKApSe4ZxKwIHNM5KVaQBH737cDOOrU1LpDfjtSdYoE85zXq7vQnIrMVEdY5ynFt2a77Jba5jekFKqUNhZ6v0TCPaZO0c3t_63QoeZWio3zmTY/s1920/4.1.png" alt="Madres tejiendo"/>
+    </div>
+    <div class="tj-album">
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjr_zCei9C4hxNQSkg1p0IM8IdrFJ5_UH5f0uXcFDS4hzIbsltSk_17Xw0tdGxPpme05gUdWt-UnBJ8zQKBRa24ppxxkRPha8MGsJnUtQkaVjUJNQh-cc9c_5MG6hJF8cBrIjp9AkHSjAZdJkSbsVlBaDPwXA_eYU4Aoor_osVIsk-MNlqi8g58sky3F1x5/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.51%20PM%20(1).jpeg" alt="Madre tejiendo 1"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBEe16q04jpMqON8E8UcqwHinHy6W_0s5hzRWVkvKGTnaUAUoz8n3h4Jd55ccB_Zdi6sPujnGOfWN8jp3D3nEjmdhpFgR5rmp4RA9PRn6ZXrLFHtSDEr9SBVon7CmBJFrsCKynmK-zBVPZoGdq4fJ2PiFxmZRgIgX7ewvgtZ3JN5VMby-xWHD3h2wYUlyI/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.51%20PM%20(2).jpeg" alt="Madre tejiendo 2"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikxkl8EMmZaT2A9HfSNapJOigg-_sa7e68C2v121jvlossX8EzFRFpmM1_y1XbPqQG0ESSBeB3-kRH3LWEHvBDImyvkEueco-p9iGd4jLPDD5kWuD8jLQpW6MCx50YINgvAHEwTj4D9C3MgIt2-joZuxgK60GOyvvBOzwOnMMeLK2xCxX01x5Wu4rPaBsV/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.51%20PM%20(3).jpeg" alt="Madre tejiendo 3"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSal66NxAFIDVo1MXN5MRzQ99sZ5hchA-hB2TwJEmv45mXQ-gUVaTWC_EAcec2Gq52D4rTYUTcwKlVwaCG_b8Sd8N_YXoHh7ZqrmkQRmoXw0PLXlu5ScnYFMYDEONplWRuqSYGSh4WirbEhtX5GKBbUzQFfp1Ts4GTJF5yD2TOicC5_t0tYc0Rv4tj_l3Q/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.51%20PM.jpeg" alt="Madre tejiendo 4"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8nOk-7UD9nEWn3mapZzWCgJOJIE1SZuu8e2Ga1na8tu97f4Xo1sTk_KuB6g8is8-bvPhOoXfjFNYNi-AiHrd17QF11bML4T2ZBL8wOYnZIttl6bIaDCbVyOgfykr3BHgrfb71KPS9sgFguPDGRzBeOqNQ3_meRSi-JkOAF89e8CaQd3RZEqS4ZO0H6Sew/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.52%20PM%20(1).jpeg" alt="Madre tejiendo 5"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiaia0nlM4QKj2o5-36HXi0MFq5DHQ65xaPqpNppxGOEhwWeQIDWlKUMCPCKjFnY3AAijNhGlg6naxIzIoch1XvEJ4Pdp21P_SPBefTnelSM5svWIhZSS4eb_r01-KTH-D0eEADBt52GaQ_UIQeCL2H1qQz3GU9pKvEJVOOZhDZy_6vt_DMEN4syVoKs0QQ/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.52%20PM%20(2).jpeg" alt="Madre tejiendo 6"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjV9clhCXriYfobBraKvlZyaKwJSEFxGzO_4y3BkMZW7v508aotPRpwXBYDijo8nR7rxFnlXADTbv2LjWNFhXQVTcrVsRCXcd4-FKxo0kpwlfuVxatfDcq9vLVK9uTeimT6feNCO9day7M73hrFNTwBjff3-645EshLy4af7JUo1ZT4oCnw9GY6_kjN6E7i/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.52%20PM%20(3).jpeg" alt="Madre tejiendo 7"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjBfrU-gBjvL8j6s-pGngus__m4ErJeQquUU9BNaAx6-0r2TLSfgQN9uppk5sYYsUZP59JG5O87Oh__bZJSTFv28dld1x7s-XvTqdGtfNShffgLk1kvooI9kBNNOAfZ74NiKgpMf6xF_dc9pnx622V9w0Ogze4fZS0fKTij8I-PLJj474Dxau4TWPVtN5Dk/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.52%20PM%20(4).jpeg" alt="Madre tejiendo 8"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjt_Y8WaVPS2SNvUMHBhyphenhyphennV3dyHHy0GRlAagbVxXuUPfvMb7eyq8nDcYn-L1q3CO3XBgjMZbsTJ7V3-uIgTV9m4X_GhjZaX71uhX_NP78PfWcbx6pDx3xO-1KyxIDroBL8woZ2M2dD8sHKmS9C45FSbKMcmAo5HbOfFJXGTDNjLmHXhxJZei5vvcahCAxqj/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.52%20PM.jpeg" alt="Madre tejiendo 9"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTFCvcM3lzWjHTBZi82yTT6SZJ6pk_Ch4kdnrs7HgX0XNu6OJPlbjnGCwqZt5XuJixagKr-W57CNoZqkSYa7CCIdxaUQIOMRIHQUOPWAc1Nnpqou3LyQdeRTbVtf1CpxxuJDGgW5-QUqC0Tjr6B2_0qXGTQgP5gUjHrHMQsQwSdyw2Qxpi6_5_JPElN00G/s1280/WhatsApp%20Image%202026-10-31%20at%206.53.53%20PM.jpeg" alt="Madre tejiendo 10"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEwJ-gE_0A4ZEd766ayHW7DwsW7EPasAxLpIDTOTJbKtRphXvz2f4XugoHMX8DowH7d7znoJinfW-9ZhT16IxbrROWH5CIYyIKW51jGbgu3m5NUH7xzyd4ZfoEo7hzIbwMhaKzJHVmOP22a-4Df2d-E5u8mNNQWjcOOKeSeqRRj28DRSRKcX_wTJTFoHk9/s1280/WhatsApp%20Image%202026-10-31%20at%206.54.29%20PM.jpeg" alt="Madre tejiendo 11"/></div>
+      <div class="tj-alb"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-isqB4J8C2t05uROu0YCidzna9CLGy80_rGyx0Dg_PmWpIJ05TN7up2kzgVQwqQIZiIw3nVavWSWFk_M1jL-rfHCG4-XIszg1xq7oCpyTXPW_fCSthHmV6fpYuiukF9KEBWZRVyPNQ3fyylZzsqt8w6t1wog_p3rpDJU1j7AYaQ_QdzMF2fApq0-ADpHA/s1280/WhatsApp%20Image%202026-10-31%20at%206.54.30%20PM.jpeg" alt="Madre tejiendo 12"/></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="mz-greca"></div>
+<footer class="mz-footer">
+  <strong>La voz de nuestras ra&iacute;ces &middot; Museo Ancestral Educativo "Semillas de identidad, pueblo Zen&uacute;"</strong>
+  <p>Centro Educativo Manica &middot; Cabildo Menor Ind&iacute;gena de Manica &middot; Toluviejo, Sucre</p>
+  <p class="lema">"Reencuentro con la cultura, la identidad, la autonom&iacute;a y la memoria colectiva"</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Saberes medicinales y gastronómicos · Museo Ancestral Zenú</title>
+<link rel="stylesheet" href="estilo.css"/>
+<style>
+  .sb-body{padding:36px 28px;}
+  .sb-intro{max-width:760px;margin:0 auto 26px;text-align:center;font-size:1.08rem;color:#4a3d2c;}
+
+  /* Acordeon de tematicas */
+  .sb-item{background:#fff;border:1px solid #e4d6bd;border-left:6px solid #4b5a34;margin-bottom:18px;box-shadow:0 4px 14px rgba(60,40,20,.10);overflow:hidden;}
+  .sb-cabeza{width:100%;text-align:left;font-family:Georgia,serif;cursor:pointer;background:linear-gradient(90deg,#4b5a34,#6d824a);color:#f7f1e6;border:none;padding:20px 24px;display:flex;align-items:center;gap:16px;font-size:1.2rem;}
+  .sb-cabeza .n{min-width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.25);border:2px solid #d9b85a;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+  .sb-cabeza .tit{flex:1;line-height:1.3;}
+  .sb-cabeza .flecha{font-family:Arial,sans-serif;font-size:1.1rem;flex-shrink:0;transition:transform .3s;}
+  .sb-item.abierto .sb-cabeza .flecha{transform:rotate(180deg);}
+  .sb-contenido{max-height:0;overflow:hidden;transition:max-height .45s ease;}
+  .sb-item.abierto .sb-contenido{max-height:6000px;}
+  .sb-interno{padding:24px 26px 30px;}
+
+  .sb-subtitulo{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:.78rem;color:#c19a3e;text-align:center;margin:26px 0 14px;}
+  .sb-subtitulo:before,.sb-subtitulo:after{content:"\2014";margin:0 10px;color:#d9b85a;}
+
+  /* Imagenes grandes apiladas */
+  .sb-galeria{display:flex;flex-direction:column;gap:22px;align-items:center;}
+  .sb-foto{width:100%;max-width:760px;background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(60,40,20,.14);border-top:4px solid #c19a3e;}
+  .sb-foto img{width:100%;height:auto;border-radius:6px;display:block;}
+  .sb-foto .pie{font-family:Arial,sans-serif;text-align:center;color:#8a5a30;font-size:.85rem;margin-top:10px;font-style:italic;}
+  .sb-vacio{width:100%;height:180px;background:repeating-linear-gradient(45deg,#e9dec8 0 10px,#e0d2b6 10px 20px);border:2px dashed #8a5a30;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;text-align:center;font-family:Arial,sans-serif;font-size:.85rem;}
+  .sb-vacio span{font-size:2rem;margin-bottom:6px;}
+  /* Collage de 2 fotos lado a lado */
+  .sb-collage{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto;}
+  .sb-col-foto{background:#fff;padding:8px;border-radius:8px;box-shadow:0 5px 16px rgba(60,40,20,.16);border:2px solid #c19a3e;}
+  .sb-col-foto img{width:100%;height:240px;object-fit:cover;border-radius:5px;display:block;}
+  @media(max-width:600px){.sb-collage{grid-template-columns:1fr;}.sb-col-foto img{height:200px;}}
+
+  /* Videos */
+  .sb-videos{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;}
+  .sb-vcol{flex:0 1 260px;max-width:100%;}
+  .sb-vshort{position:relative;padding-bottom:177.77%;height:0;overflow:hidden;border:5px solid #5b3a1e;border-radius:6px;box-shadow:0 10px 26px rgba(60,40,20,.28);}
+  .sb-vshort iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+  .sb-video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:5px solid #5b3a1e;border-radius:6px;box-shadow:0 10px 26px rgba(60,40,20,.28);max-width:640px;margin:0 auto;}
+  .sb-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+  .sb-vacio-video{position:relative;padding-bottom:56.25%;height:0;background:repeating-linear-gradient(45deg,#e9dec8 0 10px,#e0d2b6 10px 20px);border:2px dashed #8a5a30;border-radius:6px;}
+  .sb-vacio-video .txt{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;font-family:Arial,sans-serif;font-size:.85rem;}
+  .sb-vacio-video .txt span{font-size:2rem;margin-bottom:6px;}
+
+  /* ===== FLIPBOOK (libro interactivo) ===== */
+  .sb-libro-wrap{text-align:center;}
+  .sb-libro{position:relative;display:inline-block;width:100%;max-width:520px;aspect-ratio:3/4;background:#5b3a1e;padding:14px;border-radius:6px 12px 12px 6px;box-shadow:0 14px 34px rgba(60,40,20,.4);border-left:10px solid #3a2412;}
+  .sb-libro .pagina{position:absolute;top:14px;left:14px;right:14px;bottom:14px;opacity:0;visibility:hidden;transition:opacity .4s;}
+  .sb-libro .pagina.activa{opacity:1;visibility:visible;}
+  .sb-libro .pagina img{width:100%;height:100%;object-fit:contain;border-radius:3px 8px 8px 3px;display:block;background:#fff;}
+  .sb-libro-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px;}
+  .sb-libro-btn{cursor:pointer;background:#4b5a34;color:#fff;border:2px solid #c19a3e;border-radius:50%;width:48px;height:48px;font-size:1.4rem;display:flex;align-items:center;justify-content:center;transition:.2s;}
+  .sb-libro-btn:hover{background:#c19a3e;color:#3a2412;}
+  .sb-libro-num{font-family:Arial,sans-serif;color:#5b3a1e;font-weight:bold;min-width:70px;}
+  .sb-libro-ayuda{font-family:Arial,sans-serif;color:#8a5a30;font-size:.85rem;font-style:italic;margin-top:8px;}
+  .sb-lupa{background:#c19a3e;color:#3a2412;}
+  .sb-lupa:hover{background:#4b5a34;color:#fff;}
+  /* Visor ampliado (lightbox) */
+  .sb-visor{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(20,14,8,.92);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out;padding:30px;}
+  .sb-visor.abierto{display:flex;}
+  .sb-visor img{max-width:95%;max-height:92%;object-fit:contain;border:5px solid #c19a3e;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#fff;}
+  .sb-visor-x{position:fixed;top:18px;right:26px;color:#f7f1e6;font-size:2rem;cursor:pointer;z-index:10000;}
+
+  .sb-dato{background:#eef1e6;border-left:6px solid #4b5a34;padding:18px 22px;margin-top:22px;box-shadow:0 3px 10px rgba(60,40,20,.08);font-family:Arial,sans-serif;}
+  .sb-dato h3{font-family:Georgia,serif;color:#4b5a34;font-size:1.15rem;font-weight:normal;margin:0 0 8px;}
+  .sb-dato .icono{font-size:1.5rem;margin-right:8px;}
+
+  @media(max-width:640px){.sb-body{padding:24px 16px;}.sb-cabeza{font-size:1rem;padding:16px;}}
+</style>
+</head>
+<body>
+
+<header class="mz-header">
+  <img class="logo" src="https://lh3.googleusercontent.com/d/1S0weBkQd6N7bfvSzOOWBSjT-nGDrHpu5" alt="Logo"/>
+  <div class="kicker">Museo Ancestral Educativo</div>
+  <h1>La voz de nuestras ra&iacute;ces</h1>
+  <p class="desc">Semillas de identidad &middot; Pueblo Zen&uacute; &middot; Centro Educativo Manica, Toluviejo, Sucre</p>
+</header>
+<div class="mz-greca"></div>
+
+<nav class="mz-menu">
+  <ul class="mz-nav-lista">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="quesomos.html">&iquest;Qu&eacute; somos?</a></li>
+    <li><a href="construyendo.html">Construyendo</a></li>
+    <li class="mz-desplegable">
+      <a>Espacios <span class="mz-flecha">&#9662;</span></a>
+      <ul class="mz-submenu">
+        <li><a href="territorio.html"><span class="mz-ico">&#127757;</span><span>1. Territorio y cosmovisi&oacute;n</span></a></li>
+        <li><a href="tejidos.html"><span class="mz-ico">&#129525;</span><span>2. Tejidos y artesan&iacute;as</span></a></li>
+        <li><a href="saberes.html"><span class="mz-ico">&#127807;</span><span>3. Saberes medicinales y gastron&oacute;micos</span></a></li>
+        <li><a href="memoria.html"><span class="mz-ico">&#128220;</span><span>4. Memoria escrita</span></a></li>
+        <li><a href="historia.html"><span class="mz-ico">&#127912;</span><span>5. Nuestra historia</span></a></li>
+        <li><a href="contacto.html"><span class="mz-ico">&#9993;</span><span>6. Contacto</span></a></li>
+      </ul>
+    </li>
+    <li><a href="inauguracion.html">Inauguraci&oacute;n</a></li>
+  </ul>
+</nav>
+<div class="mz-greca"></div>
+
+<div class="mz-page">
+  <div class="sb-body">
+
+    <p class="sb-intro">
+      El conocimiento ancestral del pueblo Zen&uacute; sobre la salud, las plantas, los alimentos y los
+      sabores que nutren cuerpo y esp&iacute;ritu.
+    </p>
+
+    <!-- ===== TEMATICA 1: MEDICINALES ===== -->
+    <div class="sb-item">
+      <button class="sb-cabeza" type="button" onclick="sbToggle(this)">
+        <span class="n">&#127807;</span>
+        <span class="tit">1. Saberes medicinales</span>
+        <span class="flecha">&#9660;</span>
+      </button>
+      <div class="sb-contenido"><div class="sb-interno">
+
+        <!-- Vivero: collage de 2 fotos -->
+        <div class="sb-subtitulo">El vivero</div>
+        <div class="sb-collage">
+          <div class="sb-col-foto"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWAGLRaZ44FZ4jI6ivuiyOlJpdYawwkx1eT0Rd0c6yiBv-mxN9t-iFGYokij1yS4DPYp1kY67yOd0ODbKwkLeMAGOWOOnRuQXV8t9wSTk18I7XVGNxP1bLyc9eT7evWHrGVrlOXek-i95kPV3udvlftnlpO4hlcoIP57JjmbHQvOzo-wUpiD5CXDSYp2xZ/s1600/WhatsApp%20Image%202026-10-31%20at%207.17.50%20PM.jpeg" alt="Vivero 1"/></div>
+          <div class="sb-col-foto"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPtw07nVS9GRHCsY4OylD7al_QLPnY06xQmN5WYvxht-2ObESVkzgn300jMjGuWKacoWyU9iBb0uTeJopFmA_REAH5b9BWwrSEmOiIi09847QWJbeoNoYFZ6d-UHEAYmwj8VFuNrJl9sMDjju1fXuCr5c6EiqY1XuxMNX84ODeBU7O_gWjPhbOb3gj4E3x/s1600/WhatsApp%20Image%202026-10-31%20at%207.17.50%20PM%20(1).jpeg" alt="Vivero 2"/></div>
+        </div>
+
+        <!-- Vivero: videos -->
+        <div class="sb-subtitulo">Videos del vivero</div>
+        <div class="sb-videos">
+          <div class="sb-vcol"><div class="sb-vshort"><iframe src="https://www.youtube.com/embed/y8w-ONfJfJY" title="Vivero - Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+          <div class="sb-vcol"><div class="sb-vshort"><iframe src="https://www.youtube.com/embed/vfA8310GdWc" title="Vivero - Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+        </div>
+        <div style="margin-top:18px;">
+          <div class="sb-video"><iframe src="https://www.youtube.com/embed/YjfYoQetC1E" title="Vivero - Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        </div>
+
+        <!-- Libro interactivo (flipbook) de plantas medicinales -->
+        <div class="sb-subtitulo">Libro de plantas medicinales</div>
+        <div class="sb-libro-wrap">
+          <div class="sb-libro" id="sbLibro">
+            <div class="pagina activa"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtPJjjyHBRQiA8oY8NDfnI87T-kSXfq2THWtusw3vW2Lx6481OF8m0IO9LPJqTcq3-CgCVgO17NDRT9iv2X-UJJnPCH_jbRFLBtZj70ME97BZX8-br51oUhp0GT7Fqp3i-lEgA4BwMojWXFSunCWlUD8UfssCkUGPVxJrlu0TgCGiOoLpWBFePewEwD4Pw/s1600/5,0.png" alt="Portada"/></div>
+            <div class="pagina"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifQiZJgFZhEVMvbdv2kmknDZYyM0WXr54KuysfZun99eiq4Waspop5uxBDsU4ahQb7ud5bbOhsPb0dypCPGdbT2Pp-2al1K_u-wUXjcKH04ysuXI6Sit6iQB_DpzO-q5FjJnQETgTOjC7h8zZQla3XmcPs6fw6Zu4DBjhxXEhFU-d3OnueW87eDlf5zhD7/s1600/5.1.png" alt="Pagina 2 - indio"/></div>
+            <div class="pagina"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHUaXPj9Yu7YkqqesPNquPT1XQal7gYRviJwmkQ75dCWoEy4kQVkH_wt8mF4P1R6ylARI5-M5TiiBoKGgIZLCgLmG9Akbr223eX93JcfQ7p-4ZQcYYkQnhM86h6B3wGkXTn8dSQEBOV_hryGQ2-8dPhk2cXPGQ23ZUFgWbMhxF-5ENj_x1JXozqJxJSGa9/s1600/5,2.jpg" alt="Pagina 3"/></div>
+            <div class="pagina"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifz8JGeGRpgnbQF-LDHC9cR_iSsvG5Yks8a3fon8y_WR5_BlHg9s9FTnPSqC5KJNTHHliqd3z7BqAf1-Gc0iOF6dZFd_0cM-LTLNtVgyqu9fqi62NBuKjenRt81N4YZ0uka8wDpYUZcwcveA_x2v3YjqFsZA8W-7bI3UNoE4dPl1fGstQFH5cRQearcpia/s1600/WhatsApp%20Image%202026-09-18%20at%2011.41.49%20%282%29.jpeg" alt="Pagina 4"/></div>
+            <div class="pagina"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggiGNVkqEmwRCyHtS4kjbHkqVKOhQJ-khs2gLk2XYXSNlysyedX8L0RHyRuBH1Gxo9hyphenhyphenC5W4Iwvw7JRU4VemYDDo43riVgJ5Ue7JbvtoOrdOEiavDjSwtqR_uNvAKX3HKlolr1EANtZ9gch0yCiF0nvzitpxsChGRauu7t2FiAOfBR8tdsXKBz9_vayys0/s1600/plantas%20exposicion%20%281%29.jpeg" alt="Pagina 5"/></div>
+            <div class="pagina"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijXFzS42VqLtmNLDmxDR3-Lg6vaKqaQ2pZGIlo1fPH2sG4TUiQNZlXEyZmHjFL-V8ShZMqX_1ptW9gmHwfUwT7WtiR1s80HZnj0GZ2m29RLWa5y5SwTEGq-U-AGm6JSJtPkD6tSCJiNGWBFtzmd3css2AyqnqJX-VvMN-BwSEh11tAkRGbU_eKxVoUSF3Z/s1600/plantas%20exposicion%20%283%29.jpeg" alt="Pagina 6"/></div>
+            <div class="pagina"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsQJdR-Cmc3zTXFcwmS0yMb6mXhVbCVlYc61q8wKl3zAXAdINbWHh0mzh3rcJe49maPx7l8JA4zKC3Nl8QBLWh04_k8sPmzsRv3ZvtBcAZ_fdr33RCjrBqDhVhGQ8l7wyIynnkpqftuDL5mpQuVhmgu975qb3bfDF7xckxwmHz7Buxi73-MAdjTRfyJJU8/s1600/plantas%20exposicion%20%282%29.jpeg" alt="Pagina 7"/></div>
+            <div class="pagina"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjKMZAFNFcf4DVl3WNXCet8Zs3Jj-GxkMh6JleC6gO9JrrPLdkth5y8u_Or8-KlySBzQITJOw5gvUL0vcjbeExn-aiSwaydRCrrKOfTceM9JI0I32Recv09Ne0G5ESXTwMdTBWX9IhqlLI_u1ECYNEeFtysvEYeu52tMObWVE4fj_LeKtVRGOqq3hyphenhypheniMtWR/s1600/WhatsApp%20Image%202026-09-18%20at%2011.41.40.jpeg" alt="Pagina 8"/></div>
+            <div class="pagina"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhRJB7nuUNLtmtq6OZYZgMmij-dZZHSSk7djM6gUsspKMhX6re_IobkFbSaHSgUPrN-8dvsUFkmAMUDjk_x2ZXYQwi5Zm2EBwOO-uNPAGN1Ahzi_Sfa_-K3MGgqb1GvG2_6bqipWEss7gLFgA6_87rkW19sJbFpnBTrGTPxRQz0pMb8TEpPCLVnfvDYGBQT/s1600/WhatsApp%20Image%202026-09-18%20at%2011.41.40%20%281%29.jpeg" alt="Pagina 9"/></div>
+          </div>
+          <div class="sb-libro-ctrl">
+            <div class="sb-libro-btn" onclick="sbPasar(-1)">&#10094;</div>
+            <div class="sb-libro-num"><span id="sbPagActual">1</span> / 9</div>
+            <div class="sb-libro-btn" onclick="sbPasar(1)">&#10095;</div>
+            <div class="sb-libro-btn sb-lupa" onclick="sbMaximizar()" title="Ampliar imagen">&#128269;</div>
+          </div>
+          <div class="sb-libro-ayuda">Usa las flechas para pasar las p&aacute;ginas y la lupa &#128269; para ampliar &#128214;</div>
+        </div>
+
+        <div class="sb-dato">
+          <h3><span class="icono">&#127807;</span> &iquest;Sab&iacute;as que...?</h3>
+          <p style="margin:0;">La medicina tradicional Zen&uacute; usa plantas del entorno para sanar. El vivero conserva y cultiva estas plantas para transmitir el saber a las nuevas generaciones.</p>
+        </div>
+
+      </div></div>
+    </div>
+
+    <!-- ===== TEMATICA 2: GASTRONOMICOS ===== -->
+    <div class="sb-item">
+      <button class="sb-cabeza" type="button" onclick="sbToggle(this)">
+        <span class="n">&#127858;</span>
+        <span class="tit">2. Saberes gastron&oacute;micos</span>
+        <span class="flecha">&#9660;</span>
+      </button>
+      <div class="sb-contenido"><div class="sb-interno">
+
+        <div class="sb-subtitulo">Gastronom&iacute;a Zen&uacute;</div>
+        <div class="sb-galeria">
+          <div class="sb-foto"><div class="sb-vacio"><span>&#127858;</span>Imagen 1 (pr&oacute;ximamente)</div></div>
+        </div>
+
+        <div class="sb-dato">
+          <h3><span class="icono">&#127858;</span> &iquest;Sab&iacute;as que...?</h3>
+          <p style="margin:0;">La gastronom&iacute;a Zen&uacute; conserva recetas transmitidas por generaciones, parte viva de la identidad cultural de nuestro pueblo.</p>
+        </div>
+
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Visor ampliado (lightbox) -->
+<div class="sb-visor" id="sbVisor" onclick="sbCerrar()">
+  <span class="sb-visor-x">&#10006;</span>
+  <img id="sbVisorImg" src="" alt="Imagen ampliada"/>
+</div>
+
+<div class="mz-greca"></div>
+<footer class="mz-footer">
+  <strong>La voz de nuestras ra&iacute;ces &middot; Museo Ancestral Educativo "Semillas de identidad, pueblo Zen&uacute;"</strong>
+  <p>Centro Educativo Manica &middot; Cabildo Menor Ind&iacute;gena de Manica &middot; Toluviejo, Sucre</p>
+  <p class="lema">"Reencuentro con la cultura, la identidad, la autonom&iacute;a y la memoria colectiva"</p>
+</footer>
+
+<script>
+/*<![CDATA[*/
+function sbToggle(boton){
+  var item = boton.parentNode;
+  item.classList.toggle('abierto');
+}
+var sbPag = 1;
+var sbTotal = 9;
+var sbAudioCtx = null;
+function sbSonidoPagina(){
+  try{
+    if(!sbAudioCtx){ sbAudioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    var ctx = sbAudioCtx;
+    var dur = 0.18;
+    var buffer = ctx.createBuffer(1, ctx.sampleRate*dur, ctx.sampleRate);
+    var data = buffer.getChannelData(0);
+    for(var i=0;i<data.length;i++){
+      var t = i/data.length;
+      // ruido tipo "swoosh" que decae (paso de hoja)
+      data[i] = (Math.random()*2-1) * Math.pow(1-t,2) * 0.5;
+    }
+    var src = ctx.createBufferSource();
+    src.buffer = buffer;
+    var filtro = ctx.createBiquadFilter();
+    filtro.type = 'bandpass';
+    filtro.frequency.value = 1800;
+    src.connect(filtro);
+    filtro.connect(ctx.destination);
+    src.start();
+  }catch(e){}
+}
+function sbPasar(dir){
+  var libro = document.getElementById('sbLibro');
+  if(!libro){return;}
+  var paginas = libro.querySelectorAll('.pagina');
+  sbPag += dir;
+  if(sbPag < 1){ sbPag = sbTotal; }
+  if(sbPag > sbTotal){ sbPag = 1; }
+  for(var i=0;i<paginas.length;i++){ paginas[i].classList.remove('activa'); }
+  paginas[sbPag-1].classList.add('activa');
+  var num = document.getElementById('sbPagActual');
+  if(num){ num.textContent = sbPag; }
+  sbSonidoPagina();
+}
+function sbMaximizar(){
+  var libro = document.getElementById('sbLibro');
+  var activa = libro.querySelector('.pagina.activa img');
+  var visor = document.getElementById('sbVisor');
+  var visorImg = document.getElementById('sbVisorImg');
+  if(activa && visor && visorImg){
+    visorImg.src = activa.src;
+    visor.classList.add('abierto');
+  }
+}
+function sbCerrar(){
+  var visor = document.getElementById('sbVisor');
+  if(visor){ visor.classList.remove('abierto'); }
+}
+/*]]>*/
+</script>
+
+</body>
+</html>

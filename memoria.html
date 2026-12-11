@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Memoria escrita · Museo Ancestral Zenú</title>
+<link rel="stylesheet" href="estilo.css"/>
+<style>
+  .me-body{padding:40px 30px;}
+  .me-intro{max-width:760px;margin:0 auto 30px;text-align:center;font-size:1.08rem;color:#4a3d2c;}
+  .me-sep{text-align:center;margin:6px 0 26px;color:#c19a3e;font-size:1.4rem;letter-spacing:10px;}
+  .me-subtitulo{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:.8rem;color:#c19a3e;text-align:center;margin:32px 0 16px;}
+  .me-subtitulo:before,.me-subtitulo:after{content:"\2014";margin:0 10px;color:#d9b85a;}
+  .me-galeria{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;}
+  .me-foto{flex:1 1 260px;max-width:100%;background:#fff;padding:12px;border-radius:8px;box-shadow:0 6px 20px rgba(60,40,20,.16);border-top:4px solid #c19a3e;}
+  .me-foto img{width:100%;height:auto;border-radius:5px;display:block;}
+  .me-foto .pie{font-family:Arial,sans-serif;text-align:center;color:#8a5a30;font-size:.85rem;margin-top:10px;font-style:italic;}
+  /* Imagen con lupa */
+  .me-foto-zoom{position:relative;cursor:zoom-in;display:block;}
+  .me-foto-zoom .me-lupa{position:absolute;bottom:12px;right:12px;background:#c19a3e;color:#3a2412;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:.2s;}
+  .me-foto-zoom:hover .me-lupa{background:#4b5a34;color:#fff;transform:scale(1.1);}
+  /* Visor ampliado (lightbox) con zoom extra */
+  .me-visor{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(20,14,8,.94);z-index:9999;align-items:center;justify-content:center;padding:20px;overflow:hidden;}
+  .me-visor.abierto{display:flex;}
+  .me-visor img{max-width:95%;max-height:90%;object-fit:contain;border:5px solid #c19a3e;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#fff;cursor:zoom-in;transition:transform .2s;transform-origin:center center;}
+  .me-visor img.zoom{cursor:move;}
+  .me-visor-x{position:fixed;top:18px;right:26px;color:#f7f1e6;font-size:2rem;cursor:pointer;z-index:10000;}
+  /* Controles de zoom */
+  .me-zoom-ctrl{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:10000;}
+  .me-zoom-btn{background:#c19a3e;color:#3a2412;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4);user-select:none;}
+  .me-zoom-btn:hover{background:#4b5a34;color:#fff;}
+  .me-vacio{width:100%;height:180px;background:repeating-linear-gradient(45deg,#e9dec8 0 10px,#e0d2b6 10px 20px);border:2px dashed #8a5a30;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;text-align:center;font-family:Arial,sans-serif;font-size:.85rem;}
+  .me-vacio span{font-size:2rem;margin-bottom:6px;}
+  .me-videos{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+  .me-vcol{flex:0 1 260px;max-width:100%;}
+  .me-video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:5px solid #5b3a1e;border-radius:4px;box-shadow:0 10px 26px rgba(60,40,20,.28);}
+  .me-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+  /* Video vertical (shorts) */
+  .me-vshort{position:relative;padding-bottom:177.77%;height:0;overflow:hidden;border:5px solid #5b3a1e;border-radius:6px;box-shadow:0 10px 26px rgba(60,40,20,.28);}
+  .me-vshort iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+  .me-vacio-video{position:relative;padding-bottom:56.25%;height:0;background:repeating-linear-gradient(45deg,#e9dec8 0 10px,#e0d2b6 10px 20px);border:2px dashed #8a5a30;border-radius:4px;}
+  .me-vacio-video .txt{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a5a30;font-family:Arial,sans-serif;font-size:.85rem;}
+  .me-vacio-video .txt span{font-size:2rem;margin-bottom:6px;}
+  .me-dato{background:#fff;border-left:6px solid #8a5a30;padding:22px 26px;margin-top:34px;box-shadow:0 4px 14px rgba(60,40,20,.10);font-family:Arial,sans-serif;}
+  .me-dato h3{font-family:Georgia,serif;color:#8a5a30;font-size:1.2rem;font-weight:normal;margin:0 0 8px;}
+  .me-dato .icono{font-size:1.6rem;margin-right:8px;}
+  @media(max-width:640px){.me-body{padding:28px 16px;}}
+</style>
+</head>
+<body>
+
+<header class="mz-header">
+  <img class="logo" src="https://lh3.googleusercontent.com/d/1S0weBkQd6N7bfvSzOOWBSjT-nGDrHpu5" alt="Logo"/>
+  <div class="kicker">Museo Ancestral Educativo</div>
+  <h1>La voz de nuestras ra&iacute;ces</h1>
+  <p class="desc">Semillas de identidad &middot; Pueblo Zen&uacute; &middot; Centro Educativo Manica, Toluviejo, Sucre</p>
+</header>
+<div class="mz-greca"></div>
+
+<nav class="mz-menu">
+  <ul class="mz-nav-lista">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="quesomos.html">&iquest;Qu&eacute; somos?</a></li>
+    <li><a href="construyendo.html">Construyendo</a></li>
+    <li class="mz-desplegable">
+      <a>Espacios <span class="mz-flecha">&#9662;</span></a>
+      <ul class="mz-submenu">
+        <li><a href="territorio.html"><span class="mz-ico">&#127757;</span><span>1. Territorio y cosmovisi&oacute;n</span></a></li>
+        <li><a href="tejidos.html"><span class="mz-ico">&#129525;</span><span>2. Tejidos y artesan&iacute;as</span></a></li>
+        <li><a href="saberes.html"><span class="mz-ico">&#127807;</span><span>3. Saberes medicinales y gastron&oacute;micos</span></a></li>
+        <li><a href="memoria.html"><span class="mz-ico">&#128220;</span><span>4. Memoria escrita</span></a></li>
+        <li><a href="historia.html"><span class="mz-ico">&#127912;</span><span>5. Nuestra historia</span></a></li>
+        <li><a href="contacto.html"><span class="mz-ico">&#9993;</span><span>6. Contacto</span></a></li>
+      </ul>
+    </li>
+    <li><a href="inauguracion.html">Inauguraci&oacute;n</a></li>
+  </ul>
+</nav>
+<div class="mz-greca"></div>
+
+<div class="mz-page">
+  <div class="me-body">
+
+    <p class="me-intro">
+      Relatos, mitos, leyendas y tradiciones escritas del pueblo Zen&uacute;. Las palabras que conservan
+      la memoria y la sabidur&iacute;a de nuestros ancestros para las nuevas generaciones.
+    </p>
+
+    <div class="me-sep">&#10086; &#128220; &#10087;</div>
+
+    <!-- 3 videos (shorts verticales) -->
+    <div class="me-subtitulo">Videos</div>
+    <div class="me-videos">
+      <div class="me-vcol"><div class="me-vshort"><iframe src="https://www.youtube.com/embed/uzCi5cE4BQQ" title="Memoria - Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+      <div class="me-vcol"><div class="me-vshort"><iframe src="https://www.youtube.com/embed/ThwgHZD5Z_s" title="Memoria - Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+      <div class="me-vcol"><div class="me-vshort"><iframe src="https://www.youtube.com/embed/QWcRc_qWkOM" title="Memoria - Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+    </div>
+
+    <!-- imagenes -->
+    <div class="me-subtitulo">Im&aacute;genes</div>
+    <div class="me-galeria">
+      <div class="me-foto">
+        <div class="me-foto-zoom" onclick="meMaximizar(this)">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTciwUKJzj14wyz31DPtMKxDR9vVlH93q5Jmm4rZ_qJE49QPhSV5XOAWiBBUZliZhvsar7i2zeRHm82blvhuQ9gqxQznWciVJ-PYUYsNZDFLFufx0rJ48der-H4GX1Rdq08OtRi8hSghovCd5Hr7ZifGIu8oZqJY1R7Lod9aNcbkeJG5w5XIlNZFgaQanu/s2000/6.0.png" alt="Memoria escrita 1"/>
+          <span class="me-lupa">&#128269;</span>
+        </div>
+        <div class="pie">&#128220; Relatos y tradiciones &middot; <em>clic en la lupa para ampliar</em></div>
+      </div>
+    </div>
+
+    <div class="me-dato">
+      <h3><span class="icono">&#128220;</span> &iquest;Sab&iacute;as que...?</h3>
+      <p style="margin:0;">
+        Los mitos y leyendas Zen&uacute; explican el origen del mundo, la naturaleza y las costumbres.
+        Escribirlos es una forma de proteger la memoria oral y compartirla con quienes vienen despu&eacute;s.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Visor ampliado (lightbox) con zoom -->
+<div class="me-visor" id="meVisor">
+  <span class="me-visor-x" onclick="meCerrar()">&#10006;</span>
+  <img id="meVisorImg" src="" alt="Imagen ampliada"/>
+  <div class="me-zoom-ctrl">
+    <div class="me-zoom-btn" onclick="meZoom(-1)" title="Alejar">&#8722;</div>
+    <div class="me-zoom-btn" onclick="meZoom(1)" title="Acercar">&#43;</div>
+    <div class="me-zoom-btn" onclick="meZoomReset()" title="Restablecer">&#8634;</div>
+  </div>
+</div>
+
+<div class="mz-greca"></div>
+<footer class="mz-footer">
+  <strong>La voz de nuestras ra&iacute;ces &middot; Museo Ancestral Educativo "Semillas de identidad, pueblo Zen&uacute;"</strong>
+  <p>Centro Educativo Manica &middot; Cabildo Menor Ind&iacute;gena de Manica &middot; Toluviejo, Sucre</p>
+  <p class="lema">"Reencuentro con la cultura, la identidad, la autonom&iacute;a y la memoria colectiva"</p>
+</footer>
+
+<script>
+/*<![CDATA[*/
+var meEscala = 1, meX = 0, meY = 0, meArrastrando = false, meIniX = 0, meIniY = 0;
+function meAplicar(){
+  var img = document.getElementById('meVisorImg');
+  img.style.transform = 'translate('+meX+'px,'+meY+'px) scale('+meEscala+')';
+  if(meEscala > 1){ img.classList.add('zoom'); } else { img.classList.remove('zoom'); }
+}
+function meMaximizar(cont){
+  var img = cont.querySelector('img');
+  var visor = document.getElementById('meVisor');
+  var visorImg = document.getElementById('meVisorImg');
+  if(img && visor && visorImg){
+    visorImg.src = img.src;
+    meEscala = 1; meX = 0; meY = 0; meAplicar();
+    visor.classList.add('abierto');
+  }
+}
+function meCerrar(){
+  var visor = document.getElementById('meVisor');
+  if(visor){ visor.classList.remove('abierto'); }
+}
+function meZoom(dir){
+  meEscala += dir*0.4;
+  if(meEscala < 1){ meEscala = 1; meX = 0; meY = 0; }
+  if(meEscala > 5){ meEscala = 5; }
+  meAplicar();
+}
+function meZoomReset(){ meEscala = 1; meX = 0; meY = 0; meAplicar(); }
+/* Doble clic en la imagen = acercar; arrastrar = mover cuando hay zoom */
+(function(){
+  var img = document.getElementById('meVisorImg');
+  if(!img){return;}
+  img.addEventListener('click', function(e){ e.stopPropagation(); });
+  img.addEventListener('dblclick', function(e){ e.stopPropagation(); meZoom(1); });
+  img.addEventListener('mousedown', function(e){
+    if(meEscala<=1){return;}
+    e.preventDefault(); meArrastrando=true; meIniX=e.clientX-meX; meIniY=e.clientY-meY;
+  });
+  window.addEventListener('mousemove', function(e){
+    if(!meArrastrando){return;}
+    meX=e.clientX-meIniX; meY=e.clientY-meIniY; meAplicar();
+  });
+  window.addEventListener('mouseup', function(){ meArrastrando=false; });
+})();
+/*]]>*/
+</script>
+
+</body>
+</html>
